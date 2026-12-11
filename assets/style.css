@@ -807,19 +807,8 @@ body, .stApp {
 .tq-hud-stat span { color: #E1F0F7; }
 .tq-hud-stat b { color: var(--sun); font-size: 1rem; font-weight: 800; }
 @media (max-width: 1100px) {
-  /* Keep brand + notification + BGM together on the first HUD row.
-     The bell is moved left by narrowing the brand column; stats may wrap below. */
   .st-key-tq-hud-wrap [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
-  .st-key-tq-hud-wrap [data-testid="column"]:nth-child(1) { flex: 1 1 calc(100% - 220px) !important; min-width: 12rem !important; }
-  .st-key-tq-hud-wrap [data-testid="column"]:nth-child(2) { flex: 0 0 3.75rem !important; min-width: 3.75rem !important; }
-  .st-key-tq-hud-wrap [data-testid="column"]:nth-child(3) { flex: 0 0 8.1rem !important; min-width: 8.1rem !important; }
-  .st-key-tq-hud-wrap [data-testid="column"]:nth-child(n+4) { flex: 1 1 13rem !important; }
   .tq-hud-brand strong { font-size: 1.3rem; }
-}
-@media (max-width: 620px) {
-  .st-key-tq-hud-wrap [data-testid="column"]:nth-child(1) { flex: 1 1 100% !important; min-width: 100% !important; }
-  .st-key-tq-hud-wrap [data-testid="column"]:nth-child(2) { flex: 0 0 3.75rem !important; }
-  .st-key-tq-hud-wrap [data-testid="column"]:nth-child(3) { flex: 0 0 8.1rem !important; }
 }
 
 /* Notification control: show only the pixel-art bell, with an unread-count badge. */
@@ -1687,24 +1676,14 @@ body, .stApp {
   .tq-home-assistant-art, .tq-home-assistant-art img { height: 108px; }
 }
 
-/* BGM is mounted in the gameplay HUD immediately after the notification bell.
-   The title-screen placement remains fixed and separate. */
-.st-key-tq-hud-wrap .st-key-tradequest_home_bgm_player {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  height: 82px !important;
-  min-height: 82px !important;
-  overflow: visible !important;
-  pointer-events: auto !important;
-}
-.st-key-tq-hud-wrap .st-key-tradequest_home_bgm_player iframe {
-  display: block !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  height: 82px !important;
-  min-height: 82px !important;
+/* Compact global BGM toggle. Audio itself lives in a keyed local component so it
+   continues playing while Streamlit reruns or the player changes pages. */
+.st-key-tradequest_home_bgm_player iframe {
+  display: block;
+  width: 100%;
+  min-width: 90px;
+  height: 86px !important;
+  min-height: 86px !important;
   border: 0;
   background: transparent;
-  pointer-events: auto !important;
 }

@@ -25,7 +25,7 @@ def test_title_menu_keeps_continue_option_while_bgm_mounts_globally():
     source = (ROOT / "ui" / "title_screen.py").read_text(encoding="utf-8")
     app = (ROOT / "app.py").read_text(encoding="utf-8")
     assert "bgm.render()" not in source
-    assert 'bgm.render(placement="title")' in app
+    assert "bgm.render(" in app
     assert 'key="tq_title_continue"' in source
     assert 'key="tq_title_new_game"' in source
     assert 'key="tq_title_settings"' in source
@@ -75,5 +75,5 @@ def test_title_menu_has_roomy_desktop_controls_and_responsive_layout():
 
 def test_title_bgm_control_is_larger_for_the_roomy_menu():
     source = (ROOT / "assets" / "bgm" / "index.html").read_text(encoding="utf-8")
-    assert "max-width: 190px; min-width: 0; height: 62px" in source
+    assert "max-width: 190px; height: 64px" in source
     assert "height: 82}, \"*\"" in source

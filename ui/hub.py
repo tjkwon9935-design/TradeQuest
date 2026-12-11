@@ -8,7 +8,7 @@ from pathlib import Path
 import streamlit as st
 
 from database import repository as repo
-from ui import bgm, growth_view, icons, map_scene, settings
+from ui import growth_view, icons, map_scene, settings
 from ui.common import html, money
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets" / "hub"
@@ -138,10 +138,8 @@ def render_hud(slot, company, active):
     """상단 HUD. 알림은 게임명 옆의 원형 종 버튼으로 연다."""
     unread = repo.get_unread_notification_count()
     with slot.container(key="tq-hud-wrap"):
-        # Reserve a generous, adjacent action area for the notification bell and BGM.
-        # The brand is slightly narrower so neither control is pushed off-screen.
         brand_col, bell_col, bgm_col, month_col, cash_col, reputation_col, deals_col = st.columns(
-            [2.55, 0.72, 1.12, 1.22, 1.52, 0.94, 1.55],
+            [3.00, 0.62, 0.92, 1.28, 1.58, 0.98, 1.62],
             gap="small",
             vertical_alignment="center",
         )
@@ -160,9 +158,7 @@ def render_hud(slot, company, active):
                 type="secondary",
             )
         with bgm_col:
-            # The keyed player is mounted in this same HUD slot on every gameplay rerun.
-            # It therefore stays beside the bell and does not get recreated on page changes.
-            bgm.render(placement="hud")
+            st.empty()  # Global BGM component is mounted once from app.py.
         with month_col:
             html(f'<div class="tq-hud-stat">{icons.tag("month", 34)}<span>경영</span><b>{company["current_month"]}개월 차</b></div>')
         with cash_col:

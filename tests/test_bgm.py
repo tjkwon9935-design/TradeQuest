@@ -38,12 +38,11 @@ def test_bgm_is_mounted_once_at_a_stable_app_root_location():
 
     assert "declare_component" in bgm_source
     assert 'key="tradequest_home_bgm_player"' in bgm_source
-    assert 'bgm.render(placement="title")' in app
-    assert "bgm.render(placement=\"hud\")" in hub
-    assert 'with bell_col:' in hub and 'with bgm_col:' in hub
-    assert hub.index('with bell_col:') < hub.index('with bgm_col:')
-    assert "st.empty()  # Global BGM component is mounted once" not in hub
+    assert 'bgm.render(playing_game=bool(st.session_state.get("_tq_entered_game", False)))' in app
+    assert app.index("bgm.render(") < app.index('if not st.session_state.get("_tq_entered_game", False):')
+    assert "bgm.render(" not in hub
     assert "bgm.render(" not in title
+    assert "st.empty()  # Global BGM component is mounted once" in hub
 
 
 def test_bgm_saves_playback_position_on_pause_and_page_lifecycle():
@@ -68,24 +67,13 @@ def test_turning_bgm_off_always_shows_off_state():
     assert 'paint(shouldResume ? "재생 복원 중…" : "OFF");' not in html
 
 
-def test_bgm_iframe_is_inline_in_hud_next_to_notification_and_title_stays_fixed():
+def test_bgm_iframe_has_enough_height_in_title_and_game_hud():
     bgm_source = (ROOT / "ui" / "bgm.py").read_text(encoding="utf-8")
     stylesheet = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
-    hub = (ROOT / "ui" / "hub.py").read_text(encoding="utf-8")
     html = (BGM_DIR / "index.html").read_text(encoding="utf-8")
-    assert 'with bell_col:' in hub and 'with bgm_col:' in hub
-    assert hub.index('with bell_col:') < hub.index('with bgm_col:')
-    assert 'position: relative !important' in bgm_source
-    assert 'position: fixed !important' in bgm_source
-    assert '.st-key-tq-hud-wrap .st-key-tradequest_home_bgm_player iframe' in stylesheet
+    assert "height: 86px !important" in bgm_source
+    assert "height:86px!important" in bgm_source
+    assert "height: 86px !important" in stylesheet
     assert ".wrap { width: 100%; height: 82px;" in html
-    assert "height: 62px;" in html
+    assert "height: 64px;" in html
     assert 'height: 82}, "*"' in html
-
-
-def test_hud_makes_room_for_bgm_by_shifting_notification_left():
-    hub = (ROOT / "ui" / "hub.py").read_text(encoding="utf-8")
-    stylesheet = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
-    assert '[2.55, 0.72, 1.12, 1.22, 1.52, 0.94, 1.55]' in hub
-    assert 'nth-child(2) { flex: 0 0 3.75rem' in stylesheet
-    assert 'nth-child(3) { flex: 0 0 8.1rem' in stylesheet

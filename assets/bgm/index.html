@@ -107,17 +107,12 @@
         audio.pause();
         enabled = false;
         storageSet(ENABLED_KEY, "0");
-        paint(shouldResume ? "재생 복원 중…" : "OFF");
+        paint("OFF");
       }
       button.addEventListener("click", () => {
         if (enabled) turnOff(); else turnOn();
       });
       audio.addEventListener("timeupdate", saveTime);
-      audio.addEventListener("pause", saveTime);
-      window.addEventListener("pagehide", saveTime);
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "hidden") saveTime();
-      });
       audio.addEventListener("ended", () => { if (enabled) audio.currentTime = 0; });
       audio.addEventListener("error", () => paint("파일 확인 필요"));
 
@@ -132,7 +127,7 @@
         if (shouldResume) await turnOn();
       }, { once: true });
 
-      paint(shouldResume ? "재생 복원 중…" : "OFF");
+      paint("OFF");
       window.parent.postMessage({isStreamlitMessage: true, type: "streamlit:componentReady", apiVersion: 1}, "*");
       window.parent.postMessage({isStreamlitMessage: true, type: "streamlit:setFrameHeight", height: 60}, "*");
     })();

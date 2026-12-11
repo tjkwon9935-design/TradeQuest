@@ -5,7 +5,7 @@ import base64
 import streamlit as st
 
 from database import repository as repo
-from ui import settings
+from ui import bgm, settings
 
 ROOT = Path(__file__).resolve().parent.parent
 TITLE_BACKGROUND = ROOT / "assets" / "title" / "title_background.png"
@@ -277,6 +277,7 @@ def render(company: dict) -> None:
                 with c2:
                     if st.button("새 회사 시작", key="tq_title_start_new", type="primary", disabled=not confirm, use_container_width=True):
                         _start_new_game(selected)
+                bgm.render()
             else:
                 st.markdown('<div class="tq-title-menu-heading">SET SAIL</div>', unsafe_allow_html=True)
                 st.markdown('<div class="tq-title-menu-subtitle">기존 회사를 이어가거나 새 회사를 설립하세요.</div>', unsafe_allow_html=True)
@@ -289,4 +290,5 @@ def render(company: dict) -> None:
                     st.rerun()
                 if st.button("⚙  설정", key="tq_title_settings", use_container_width=True):
                     _enter_game("설정")
+                bgm.render()
                 st.markdown('<div class="tq-title-footer">TRADEQUEST v6 · SINGLE PLAYER BUSINESS SIMULATION</div>', unsafe_allow_html=True)

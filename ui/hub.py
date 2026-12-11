@@ -8,7 +8,7 @@ from pathlib import Path
 import streamlit as st
 
 from database import repository as repo
-from ui import growth_view, icons, map_scene, settings
+from ui import bgm, growth_view, icons, map_scene, settings
 from ui.common import html, money
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets" / "hub"
@@ -158,7 +158,7 @@ def render_hud(slot, company, active):
                 type="secondary",
             )
         with bgm_col:
-            st.empty()  # Global BGM component is mounted once from app.py.
+            bgm.render()
         with month_col:
             html(f'<div class="tq-hud-stat">{icons.tag("month", 34)}<span>경영</span><b>{company["current_month"]}개월 차</b></div>')
         with cash_col:

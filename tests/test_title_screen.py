@@ -21,11 +21,9 @@ def test_user_title_art_is_used_instead_of_previous_map_card_layout():
     assert "map_scene.render" not in source
 
 
-def test_title_menu_keeps_continue_option_while_bgm_mounts_globally():
+def test_title_menu_reuses_bgm_component_and_keeps_continue_option():
     source = (ROOT / "ui" / "title_screen.py").read_text(encoding="utf-8")
-    app = (ROOT / "app.py").read_text(encoding="utf-8")
-    assert "bgm.render()" not in source
-    assert "bgm.render(" in app
+    assert "bgm.render()" in source
     assert 'key="tq_title_continue"' in source
     assert 'key="tq_title_new_game"' in source
     assert 'key="tq_title_settings"' in source

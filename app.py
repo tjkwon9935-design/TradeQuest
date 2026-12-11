@@ -3,6 +3,7 @@
 import streamlit as st
 
 from database import repository as repo
+from ui import bgm
 
 st.set_page_config(page_title="TradeQuest v6", page_icon="🌏", layout="wide",
                    initial_sidebar_state="collapsed")
@@ -10,6 +11,11 @@ st.set_page_config(page_title="TradeQuest v6", page_icon="🌏", layout="wide",
 # 타이틀 화면은 앱 세션에 진입할 때 표시한다. 이어하기·새 게임 선택 뒤에만 게임 허브를 연다.
 repo.init_db()
 company = repo.get_company()
+
+# Keep the audio iframe mounted at the same root location on every Streamlit rerun.
+# Page-specific BGM renders are intentionally avoided to prevent the player from
+# being destroyed/recreated when switching between title screen and game pages.
+bgm.render(playing_game=bool(st.session_state.get("_tq_entered_game", False)))
 if not st.session_state.get("_tq_entered_game", False):
     from ui.title_screen import render as render_title_screen
     render_title_screen(company)

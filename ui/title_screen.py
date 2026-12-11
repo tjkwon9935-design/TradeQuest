@@ -5,7 +5,7 @@ import base64
 import streamlit as st
 
 from database import repository as repo
-from ui import bgm, settings
+from ui import settings
 
 ROOT = Path(__file__).resolve().parent.parent
 TITLE_BACKGROUND = ROOT / "assets" / "title" / "title_background.png"
@@ -58,7 +58,7 @@ def _render_styles() -> None:
         [data-testid="stToolbar"], [data-testid="stSidebar"], footer { display: none !important; }
         [data-testid="stMainBlockContainer"] {
           max-width: 1320px !important;
-          padding: .55rem .8rem .8rem !important;
+          padding: .65rem .9rem .9rem !important;
         }
         .st-key-tq-title-shell {
           position: relative !important;
@@ -73,10 +73,10 @@ def _render_styles() -> None:
         .tq-title-art {
           width: 100%;
           overflow: hidden;
-          border: 1px solid rgba(255,255,255,.18);
-          border-radius: 12px;
+          border: 1px solid rgba(255,255,255,.20);
+          border-radius: 14px;
           background: #123A58;
-          box-shadow: 0 22px 58px rgba(0,0,0,.35);
+          box-shadow: 0 24px 62px rgba(0,0,0,.38);
           line-height: 0;
         }
         .tq-title-art img {
@@ -87,92 +87,144 @@ def _render_styles() -> None:
           object-fit: contain;
           image-rendering: pixelated;
         }
+
+        /* Main title menu: larger panel, calmer spacing, stronger hierarchy. */
         .st-key-tq-title-menu {
           position: absolute !important;
           z-index: 20 !important;
-          left: 2.3% !important;
-          bottom: 3.1% !important;
-          width: 292px !important;
-          max-width: 34% !important;
-          padding: .78rem .85rem .62rem !important;
-          border: 2px solid rgba(255,200,87,.92) !important;
-          border-radius: 17px !important;
-          background: rgba(16,43,64,.93) !important;
-          box-shadow: 0 12px 30px rgba(5,19,31,.36), inset 0 1px rgba(255,255,255,.09) !important;
-          backdrop-filter: blur(4px);
-          line-height: 1.35 !important;
+          left: 2.35% !important;
+          bottom: 3.05% !important;
+          width: 410px !important;
+          max-width: 39% !important;
+          padding: 1.42rem 1.42rem 1.12rem !important;
+          border: 2px solid rgba(255,200,87,.96) !important;
+          border-radius: 21px !important;
+          background: linear-gradient(155deg, rgba(16,48,72,.97), rgba(11,36,57,.96)) !important;
+          box-shadow: 0 18px 42px rgba(5,19,31,.44), inset 0 1px rgba(255,255,255,.12) !important;
+          backdrop-filter: blur(7px);
+          line-height: 1.45 !important;
         }
-        .st-key-tq-title-menu [data-testid="stVerticalBlock"] { gap: .42rem !important; }
+        .st-key-tq-title-menu [data-testid="stVerticalBlock"] { gap: .60rem !important; }
         .tq-title-menu-heading {
-          margin: 0 0 .05rem;
-          color: #F2FAFC;
-          font-size: .76rem;
-          font-weight: 900;
-          letter-spacing: .15em;
+          margin: 0 0 .12rem;
+          color: #FFC857;
+          font-size: 1.02rem;
+          font-weight: 950;
+          letter-spacing: .17em;
+          line-height: 1.25;
         }
         .tq-title-menu-subtitle {
-          margin: 0 0 .3rem;
-          color: #C8DFE9;
-          font-size: .73rem;
-          line-height: 1.45;
+          margin: 0 0 .38rem;
+          color: #E0EDF3;
+          font-size: .91rem;
+          font-weight: 600;
+          line-height: 1.55;
+          word-break: keep-all;
         }
         .st-key-tq-title-menu .stButton button {
-          min-height: 2.55rem !important;
-          border-radius: 10px !important;
-          font-weight: 850 !important;
-          letter-spacing: .01em;
-          transition: transform .12s ease, background .12s ease;
+          min-height: 3.7rem !important;
+          padding: .82rem 1.05rem !important;
+          border-radius: 13px !important;
+          font-size: 1.06rem !important;
+          font-weight: 900 !important;
+          letter-spacing: .015em;
+          line-height: 1.25 !important;
+          transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
         }
-        .st-key-tq-title-menu .stButton button:hover { transform: translateY(-1px); }
+        .st-key-tq-title-menu .stButton button:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 7px 16px rgba(0,0,0,.18);
+        }
+        .st-key-tq-title-menu .stButton button[kind="secondary"]:hover {
+          background: #285F7A !important;
+        }
         .st-key-tq-title-menu .stButton button[kind="primary"] {
-          background: #FFC857 !important;
-          border: 1px solid #FFE5A5 !important;
-          color: #1D4963 !important;
+          background: linear-gradient(180deg, #FFD979, #FFC857) !important;
+          border: 1.5px solid #FFE8B0 !important;
+          color: #183F57 !important;
+          box-shadow: 0 5px 14px rgba(255,200,87,.18);
         }
         .st-key-tq-title-menu .stButton button[kind="secondary"] {
-          background: rgba(242,250,252,.10) !important;
-          border: 1px solid rgba(242,250,252,.25) !important;
+          background: rgba(25,65,89,.96) !important;
+          border: 1.5px solid rgba(205,231,241,.58) !important;
           color: #F2FAFC !important;
         }
         .st-key-tq-title-menu [data-testid="stMarkdownContainer"] p,
         .st-key-tq-title-menu label,
         .st-key-tq-title-menu [data-testid="stCaptionContainer"] {
-          color: #E1EFF4 !important;
+          color: #E6F2F6 !important;
+          font-size: .88rem !important;
+          line-height: 1.5 !important;
+        }
+        .st-key-tq-title-menu [data-testid="stCaptionContainer"] {
+          padding: .48rem .72rem;
+          margin-top: -.1rem;
+          border: 1px solid rgba(205,231,241,.24);
+          border-radius: 10px;
+          background: rgba(7,27,44,.88);
         }
         .st-key-tq-title-menu [data-testid="stRadio"] > label,
         .st-key-tq-title-menu [data-testid="stCheckbox"] label { color: #F2FAFC !important; }
-        .st-key-tq-title-menu [data-testid="stRadio"] div[role="radiogroup"] { gap: .28rem; }
-        .st-key-tq-title-menu .tq-title-mode-note {
-          padding: .55rem .65rem;
-          margin: .1rem 0 .2rem;
-          border-radius: 9px;
-          border: 1px solid rgba(242,250,252,.14);
-          background: rgba(242,250,252,.09);
-          color: #DCECF2;
-          font-size: .75rem;
-          line-height: 1.45;
+        .st-key-tq-title-menu [data-testid="stRadio"] > label {
+          font-size: .92rem !important;
+          font-weight: 850 !important;
+          margin-bottom: .4rem;
         }
-        .st-key-tq-title-menu .tq-title-mode-note b { color: #FFC857; }
-        .st-key-tq-title-menu iframe { display:block; margin: .1rem auto 0; }
+        .st-key-tq-title-menu [data-testid="stRadio"] div[role="radiogroup"] {
+          gap: .55rem;
+        }
+        .st-key-tq-title-menu [data-testid="stRadio"] div[role="radiogroup"] label {
+          padding: .62rem .72rem;
+          border: 1px solid rgba(242,250,252,.20);
+          border-radius: 11px;
+          background: rgba(242,250,252,.12);
+        }
+        .st-key-tq-title-menu .tq-title-mode-note {
+          padding: .78rem .88rem;
+          margin: .12rem 0 .28rem;
+          border-radius: 11px;
+          border: 1px solid rgba(242,250,252,.18);
+          background: rgba(242,250,252,.09);
+          color: #E1EFF4;
+          font-size: .88rem;
+          line-height: 1.55;
+        }
+        .st-key-tq-title-menu .tq-title-mode-note b { color: #FFC857; font-size: .92rem; }
+        .st-key-tq-title-menu iframe { display:block; margin: .18rem auto 0; max-width: 100% !important; }
         .tq-title-footer {
-          margin: .1rem 0 0;
-          color: #B7D1DD;
-          font-size: .62rem;
+          margin: .28rem 0 0;
+          color: #C3D9E3;
+          font-size: .68rem;
+          font-weight: 750;
           text-align: center;
-          letter-spacing: .08em;
+          letter-spacing: .09em;
+          line-height: 1.4;
+        }
+        @media (max-width: 1100px) {
+          .st-key-tq-title-menu { width: 390px !important; max-width: 43% !important; }
         }
         @media (max-width: 900px) {
-          [data-testid="stMainBlockContainer"] { padding: .4rem .45rem .6rem !important; }
-          .st-key-tq-title-menu { width: 270px !important; max-width: 39% !important; left: 1.8% !important; bottom: 2.5% !important; }
-          .st-key-tq-title-menu .stButton button { min-height: 2.3rem !important; }
+          [data-testid="stMainBlockContainer"] { padding: .45rem .55rem .65rem !important; }
+          .st-key-tq-title-menu {
+            width: 360px !important;
+            max-width: 45% !important;
+            left: 1.8% !important;
+            bottom: 2.5% !important;
+            padding: 1.12rem 1.12rem .95rem !important;
+          }
+          .st-key-tq-title-menu .stButton button { min-height: 3.15rem !important; }
         }
         @media (max-width: 680px) {
           .st-key-tq-title-menu {
             position: relative !important;
-            left: auto !important; bottom: auto !important;
-            width: 100% !important; max-width: 100% !important;
-            margin-top: .55rem !important;
+            left: auto !important;
+            bottom: auto !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-top: .7rem !important;
+            padding: 1.25rem 1.15rem 1rem !important;
           }
+          .st-key-tq-title-menu .stButton button { min-height: 3.7rem !important; font-size: 1.04rem !important; }
         }
         @media (prefers-reduced-motion: reduce) {
           .st-key-tq-title-menu .stButton button { transition: none !important; }
@@ -225,18 +277,16 @@ def render(company: dict) -> None:
                 with c2:
                     if st.button("새 회사 시작", key="tq_title_start_new", type="primary", disabled=not confirm, use_container_width=True):
                         _start_new_game(selected)
-                bgm.render()
             else:
                 st.markdown('<div class="tq-title-menu-heading">SET SAIL</div>', unsafe_allow_html=True)
-                st.markdown('<div class="tq-title-menu-subtitle">다음 목적지를 선택하세요.</div>', unsafe_allow_html=True)
+                st.markdown('<div class="tq-title-menu-subtitle">기존 회사를 이어가거나 새 회사를 설립하세요.</div>', unsafe_allow_html=True)
                 if st.button("▶  이어하기", key="tq_title_continue", type="primary", use_container_width=True, disabled=not can_continue):
                     _enter_game("홈")
                 if not can_continue:
-                    st.caption("이어갈 회사가 없습니다. 새 게임을 시작해 주세요.")
+                    st.caption("저장된 회사가 없습니다. 새 게임을 시작해 주세요.")
                 if st.button("✦  새 게임", key="tq_title_new_game", use_container_width=True):
                     st.session_state["_tq_title_view"] = "new_game"
                     st.rerun()
                 if st.button("⚙  설정", key="tq_title_settings", use_container_width=True):
                     _enter_game("설정")
-                bgm.render()
                 st.markdown('<div class="tq-title-footer">TRADEQUEST v6 · SINGLE PLAYER BUSINESS SIMULATION</div>', unsafe_allow_html=True)

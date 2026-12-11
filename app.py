@@ -12,11 +12,10 @@ st.set_page_config(page_title="TradeQuest v6", page_icon="🌏", layout="wide",
 repo.init_db()
 company = repo.get_company()
 
-# Keep the audio iframe mounted at the same root location on every Streamlit rerun.
-# Page-specific BGM renders are intentionally avoided to prevent the player from
-# being destroyed/recreated when switching between title screen and game pages.
-bgm.render(playing_game=bool(st.session_state.get("_tq_entered_game", False)))
+# The title screen owns its BGM position. During gameplay the single player is
+# mounted inside the persistent HUD action row, directly beside the notification bell.
 if not st.session_state.get("_tq_entered_game", False):
+    bgm.render(placement="title")
     from ui.title_screen import render as render_title_screen
     render_title_screen(company)
     st.stop()

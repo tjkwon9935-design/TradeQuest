@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="글로벌 무역회사의 성장을 축하하는 일러스트">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAF8FC"/>
+      <stop offset="1" stop-color="#DDF5EF"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#72C5E8"/>
+      <stop offset="1" stop-color="#3DA9DC"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="704" height="284" rx="30" fill="url(#sky)"/>
+  <circle cx="590" cy="74" r="38" fill="#FFC857" opacity=".95"/>
+  <path d="M24 206 Q120 166 218 204 T420 204 T696 195 V270 H24Z" fill="#C9EBDD"/>
+  <path d="M24 232 Q126 202 238 230 T465 228 T696 222 V284 H24Z" fill="url(#sea)" opacity=".88"/>
+  <path d="M76 88 l10 22 24 2 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -2Z" fill="#FFC857"/>
+  <path d="M652 135 l7 15 17 2 -13 11 4 17 -15 -9 -15 9 4 -17 -13 -11 17 -2Z" fill="#24B8A5"/>
+  <path d="M152 224 L222 224 L248 194 L372 194 L400 224 L512 224 L485 254 Q478 264 458 264 H202 Q173 264 160 246Z" fill="#1D4963"/>
+  <path d="M183 222 L472 222 L455 244 H195Z" fill="#FF8978"/>
+  <rect x="242" y="145" width="64" height="48" rx="5" fill="#24B8A5" stroke="#1D4963" stroke-width="5"/>
+  <path d="M254 145 V193 M274 145 V193 M294 145 V193" stroke="#DDF5EF" stroke-width="4"/>
+  <rect x="312" y="128" width="78" height="65" rx="5" fill="#FFC857" stroke="#1D4963" stroke-width="5"/>
+  <path d="M330 128 V193 M351 128 V193 M372 128 V193" stroke="#FFF7DF" stroke-width="4"/>
+  <rect x="396" y="155" width="62" height="38" rx="5" fill="#3DA9DC" stroke="#1D4963" stroke-width="5"/>
+  <path d="M411 155 V193 M432 155 V193" stroke="#EAF8FC" stroke-width="4"/>
+  <path d="M220 223 L220 106 L245 106 L245 223" fill="#FFFFFF" stroke="#1D4963" stroke-width="5"/>
+  <path d="M218 106 L232 86 L247 106Z" fill="#FF8978" stroke="#1D4963" stroke-width="5"/>
+  <path d="M231 86 L231 61" stroke="#1D4963" stroke-width="5" stroke-linecap="round"/>
+  <path d="M232 63 Q265 62 272 79 Q252 89 232 80Z" fill="#FFC857"/>
+  <path d="M92 184 Q130 162 166 184" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+  <path d="M515 182 Q550 160 585 182" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+  <g transform="translate(520 116)">
+    <path d="M25 8 H77 V27 Q77 57 51 65 Q25 57 25 27Z" fill="#FFC857" stroke="#1D4963" stroke-width="5"/>
+    <path d="M25 18 H9 Q7 47 35 47 M77 18 H93 Q95 47 67 47" fill="none" stroke="#1D4963" stroke-width="6" stroke-linecap="round"/>
+    <path d="M51 65 V82 M31 86 H71" stroke="#1D4963" stroke-width="6" stroke-linecap="round"/>
+    <path d="M51 18 L57 31 L71 33 L61 43 L63 57 L51 50 L39 57 L41 43 L31 33 L45 31Z" fill="#FFFFFF"/>
+  </g>
+  <circle cx="130" cy="74" r="7" fill="#24B8A5"/>
+  <circle cx="158" cy="49" r="5" fill="#FF8978"/>
+  <circle cx="472" cy="76" r="6" fill="#3DA9DC"/>
+  <path d="M116 128 l7 13 14 2 -11 10 3 14 -13 -7 -13 7 3 -14 -11 -10 14 -2Z" fill="#FFC857"/>
+</svg>

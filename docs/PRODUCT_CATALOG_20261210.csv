@@ -1,0 +1,19 @@
+rank,buyer_id,buyer,product,product_group,quantity,unit,target_unit_price,base_unit_cost,deadline_days,risk_label
+1,JP_YUZU_01,도쿄 미라이 트레이딩,한국산 유자차,food,100,박스,43200,24500,10,낮음
+1,JP_COSMETICS_01,오사카 뷰티 셀렉트,한국 화장품 세트,beauty,60,세트,57000,35000,9,보통
+1,JP_COMPONENTS_01,나고야 테크 파츠,한국산 전자부품,components,20,묶음,430000,320000,8,높음
+1,JP_TOKYO_LIFE_01,도쿄 라이프 셀렉트,한국 생활용품 세트,lifestyle,80,세트,32000,19000,12,낮음
+1,JP_CHIBA_FOOD_01,치바 푸드 마켓,한국 즉석라면,food,180,박스,15500,9800,13,낮음
+1,JP_KOBE_DAILY_01,고베 데일리 쇼핑,한국 디자인 문구,lifestyle,180,세트,13500,7600,12,보통
+2,JP_SEAWEED_01,후쿠오카 푸드 링크,한국산 조미김,food,200,박스,21000,12500,11,낮음
+2,JP_RAMEN_01,삿포로 노스 마트,한국 전통 약과 선물세트,food,220,박스,24000,14500,11,보통
+2,JP_KIMCHI_01,교토 델리 하우스,한국 포장김치,food,120,박스,38000,23000,8,높음
+2,JP_FUKUOKA_PREMIUM_01,후쿠오카 프리미엄 푸드,한국 프리미엄 장류 세트,food,240,세트,49000,29000,10,보통
+2,JP_SAITAMA_BEAUTY_01,사이타마 뷰티 파트너스,K-뷰티 선케어 세트,beauty,85,세트,52000,30500,10,높음
+2,JP_SHIZUOKA_TECH_01,시즈오카 테크 서플라이,산업용 온습도 센서 모듈,components,24,묶음,475000,348000,10,높음
+3,JP_LIVING_01,요코하마 라이프 스토어,한국 스테인리스 보온 텀블러 세트,lifestyle,110,세트,29000,17200,12,낮음
+3,JP_STATIONERY_01,고베 스튜디오 문구,한국 캐릭터 굿즈 패키지,lifestyle,160,세트,17500,10200,11,보통
+3,JP_MACHINE_01,센다이 산업기공,한국산 산업용 부품,components,15,묶음,520000,390000,8,높음
+3,JP_TOKYO_GRAND_01,도쿄 그랜드 리테일,친환경 주방 수납용품 세트,lifestyle,240,세트,35000,21000,12,보통
+3,JP_OSAKA_PREMIUM_01,오사카 프리미엄 브랜드 그룹,한국 프리미엄 두피 케어 세트,beauty,100,세트,72000,42000,9,높음
+3,JP_NAGOYA_ADVANCED_01,나고야 어드밴스드 인더스트리,정밀 모터 제어 모듈,components,32,묶음,590000,430000,7,높음

@@ -1,0 +1,100 @@
+{
+  "package_version": "0.1",
+  "notice": "이 파일은 게임 밸런스용 가상 설정이다. reference.db의 실제 통계를 그대로 게임의 거래가격·관세·수요량으로 간주하지 않는다.",
+  "products": [
+    {
+      "product_id": "KR_COSMETICS",
+      "name_ko": "한국 화장품",
+      "market": "JP",
+      "reference_stat_id": "JP-EXP-2025-COSMETICS",
+      "real_world_anchor": "2025년 한국의 대일 수출 상위 품목 중 '비누·치약 및 화장품' 수출액 1,093백만 달러, 비중 3.9%, 전년 대비 +4.8%.",
+      "gameplay_role": "브랜드·품질·시장 수요를 활용하는 소비재 시나리오",
+      "game_only_parameters": {
+        "demand_index": 105,
+        "quality_sensitivity": 80,
+        "competition_intensity": 70
+      },
+      "parameters_note": "지수는 게임 밸런스용 가상값이며 실제 시장 점유율이나 수요량이 아니다."
+    },
+    {
+      "product_id": "KR_SEMICONDUCTOR_COMPONENTS",
+      "name_ko": "한국산 반도체 관련 부품",
+      "market": "JP",
+      "reference_stat_id": "JP-EXP-2025-SEMICON",
+      "real_world_anchor": "2025년 한국의 대일 반도체 수출액 1,275백만 달러, 비중 4.5%, 전년 대비 +12.2%.",
+      "gameplay_role": "품질·납기·공급망 안정성이 중요한 B2B 시나리오",
+      "game_only_parameters": {
+        "demand_index": 112,
+        "quality_sensitivity": 95,
+        "supply_risk": 85
+      },
+      "parameters_note": "지수는 게임 밸런스용 가상값이며 실제 산업 통계의 직접 환산값이 아니다."
+    },
+    {
+      "product_id": "KR_YUZU_TEA",
+      "name_ko": "한국산 유자차",
+      "market": "JP",
+      "reference_stat_id": null,
+      "real_world_anchor": "기존 TradeQuest 미션 001의 튜토리얼 상품. 이번 5개 대일 수출 상위 품목 통계에 유자차 개별 항목이 없어 특정 수출액을 연결하지 않는다.",
+      "gameplay_role": "기존 튜토리얼·식품 소비재 시나리오",
+      "game_only_parameters": {
+        "demand_index": 100,
+        "quality_sensitivity": 75,
+        "seasonality": 20
+      },
+      "parameters_note": "모든 수치는 게임 밸런스용 가상값이다."
+    }
+  ],
+  "events": [
+    {
+      "event_id": "port_congestion",
+      "name_ko": "항만 및 물류 혼잡",
+      "category": "logistics",
+      "historical_case_id": "CASE_JP_LOGISTICS_2024",
+      "status": "existing_mvp_event",
+      "gameplay_summary": "일본 내 물류 인력·수송력 압박을 참고한 가상의 물류 지연 이벤트. 실제 사례 자료는 일본의 트럭 운송 공급능력 문제를 다루며, 특정 항만 파업 사실을 뜻하지 않는다.",
+      "game_only_effects": {
+        "normal_shipping_delay_days": 3,
+        "urgent_shipping_delay_days": 1,
+        "options": [
+          {"option_id": "A_priority", "label": "우선 하역 요청", "extra_cost_krw": 400000, "delay_cancelled": true, "deadline_extension_days": 0},
+          {"option_id": "B_notify", "label": "고객에게 사전 통보하고 납기 연장 협의", "extra_cost_krw": 0, "delay_cancelled": false, "deadline_extension_days": 2}
+        ]
+      }
+    },
+    {
+      "event_id": "yen_depreciation",
+      "name_ko": "엔화 가치 하락",
+      "category": "foreign_exchange",
+      "historical_case_id": "CASE_FX_KRWJPY_2025",
+      "status": "new_game_event_proposal",
+      "gameplay_summary": "계약 이후 엔화 가치가 낮아져 원화 환산 수출대금이 감소하는 가상 이벤트.",
+      "game_only_effects": {
+        "example_contract_rate_x100": 900,
+        "example_settlement_rate_x100": 875,
+        "hedge_cost_krw": 80000,
+        "options": [
+          {"option_id": "A_hedge", "label": "환헤지 적용", "settlement_rate_locked": true, "extra_cost_krw": 80000},
+          {"option_id": "B_market", "label": "시장 환율 적용", "settlement_rate_locked": false, "extra_cost_krw": 0}
+        ]
+      },
+      "parameters_note": "900→875 및 80,000원은 게임 밸런스 예시다. 실제 2025년 월별 환율표에서 특정 시점의 거래환율로 가져온 값이 아니다."
+    },
+    {
+      "event_id": "supplier_stock_shortage",
+      "name_ko": "공급업체 재고 부족",
+      "category": "supply_chain",
+      "historical_case_id": "CASE_NEXPERIA_NISSAN_2025",
+      "status": "new_game_event_proposal",
+      "gameplay_summary": "핵심 부품 공급 불확실성으로 상품 조달이 지연되는 가상 이벤트.",
+      "game_only_effects": {
+        "default_delay_days": 3,
+        "options": [
+          {"option_id": "A_emergency", "label": "긴급 대체 조달", "extra_cost_krw": 300000, "delay_cancelled": true},
+          {"option_id": "B_wait", "label": "기존 공급업체 입고 대기", "extra_cost_krw": 0, "delay_days": 3, "deadline_extension_days": 0}
+        ]
+      },
+      "parameters_note": "비용과 지연일은 게임 밸런스용 가상값이다. 현실 사례는 반도체 공급 차질이 제조 일정에 영향을 준 보도다."
+    }
+  ]
+}

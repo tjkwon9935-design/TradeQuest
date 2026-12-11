@@ -30,13 +30,50 @@ def test_player_preserves_state_and_position_in_tab_session():
     assert "tradequest_home_bgm_time_v1" in html
 
 
-def test_bgm_is_registered_as_a_stable_streamlit_component():
-    source = (ROOT / "ui" / "bgm.py").read_text(encoding="utf-8")
-    assert "declare_component" in source
-    assert 'key="tradequest_home_bgm_player"' in source
-    hub = (ROOT / "ui" / "hub.py").read_text(encoding="utf-8")
-    assert "from ui import bgm," in hub
-    assert "bgm.render()" in hub
-    # The global HUD is rendered before every page branch in app.py.
+def test_bgm_is_mounted_once_at_a_stable_app_root_location():
+    bgm_source = (ROOT / "ui" / "bgm.py").read_text(encoding="utf-8")
     app = (ROOT / "app.py").read_text(encoding="utf-8")
-    assert "hub.render_hud(hud, repo.get_company(), active_contract)" in app
+    hub = (ROOT / "ui" / "hub.py").read_text(encoding="utf-8")
+    title = (ROOT / "ui" / "title_screen.py").read_text(encoding="utf-8")
+
+    assert "declare_component" in bgm_source
+    assert 'key="tradequest_home_bgm_player"' in bgm_source
+    assert 'bgm.render(playing_game=bool(st.session_state.get("_tq_entered_game", False)))' in app
+    assert app.index("bgm.render(") < app.index('if not st.session_state.get("_tq_entered_game", False):')
+    assert "bgm.render(" not in hub
+    assert "bgm.render(" not in title
+    assert "st.empty()  # Global BGM component is mounted once" in hub
+
+
+def test_bgm_saves_playback_position_on_pause_and_page_lifecycle():
+    html = (BGM_DIR / "index.html").read_text(encoding="utf-8")
+    assert 'audio.addEventListener("pause", saveTime)' in html
+    assert 'window.addEventListener("pagehide", saveTime)' in html
+    assert 'document.addEventListener("visibilitychange"' in html
+
+
+def test_title_bgm_toggle_is_positioned_outside_the_lower_left_menu():
+    source = (ROOT / "ui" / "bgm.py").read_text(encoding="utf-8")
+    assert "top: 18px !important" in source
+    assert "right: 24px !important" in source
+    assert "z-index: 10020 !important" in source
+    assert "visibility: visible !important" in source
+    assert "bottom: calc(3.05vh + 16px)" not in source
+
+
+def test_turning_bgm_off_always_shows_off_state():
+    html = (BGM_DIR / "index.html").read_text(encoding="utf-8")
+    assert 'paint("OFF");' in html
+    assert 'paint(shouldResume ? "재생 복원 중…" : "OFF");' not in html
+
+
+def test_bgm_iframe_has_enough_height_in_title_and_game_hud():
+    bgm_source = (ROOT / "ui" / "bgm.py").read_text(encoding="utf-8")
+    stylesheet = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+    html = (BGM_DIR / "index.html").read_text(encoding="utf-8")
+    assert "height: 86px !important" in bgm_source
+    assert "height:86px!important" in bgm_source
+    assert "height: 86px !important" in stylesheet
+    assert ".wrap { width: 100%; height: 82px;" in html
+    assert "height: 64px;" in html
+    assert 'height: 82}, "*"' in html

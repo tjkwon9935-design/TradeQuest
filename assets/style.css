@@ -1682,7 +1682,8 @@ body, .stApp {
   display: block;
   width: 100%;
   min-width: 90px;
-  height: 44px;
+  height: 86px !important;
+  min-height: 86px !important;
   border: 0;
   background: transparent;
 }

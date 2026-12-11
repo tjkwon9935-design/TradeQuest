@@ -21,9 +21,11 @@ def test_user_title_art_is_used_instead_of_previous_map_card_layout():
     assert "map_scene.render" not in source
 
 
-def test_title_menu_reuses_bgm_component_and_keeps_continue_option():
+def test_title_menu_keeps_continue_option_while_bgm_mounts_globally():
     source = (ROOT / "ui" / "title_screen.py").read_text(encoding="utf-8")
-    assert "bgm.render()" in source
+    app = (ROOT / "app.py").read_text(encoding="utf-8")
+    assert "bgm.render()" not in source
+    assert "bgm.render(" in app
     assert 'key="tq_title_continue"' in source
     assert 'key="tq_title_new_game"' in source
     assert 'key="tq_title_settings"' in source
@@ -59,16 +61,19 @@ def test_title_art_is_full_hd_16_by_9_png():
 
 def test_title_menu_has_roomy_desktop_controls_and_responsive_layout():
     source = (ROOT / "ui" / "title_screen.py").read_text(encoding="utf-8")
-    assert "width: 410px !important" in source
-    assert "min-height: 3.7rem !important" in source
-    assert "font-size: 1.06rem !important" in source
-    assert "background: rgba(25,65,89,.96) !important" in source
-    assert "background: rgba(7,27,44,.88);" in source
+    assert "width: 440px !important" in source
+    assert "padding: 1.95rem 1.5rem 1.28rem !important" in source
+    assert "font-size: .98rem !important" in source
+    assert "min-height: 3.85rem !important" in source
+    assert "background: rgba(25,65,89,.98) !important" in source
+    assert "NEW VOYAGE" in source and "SET SAIL" in source
+    assert '"🌱 이지 모드" if value == "easy" else "🔥 하드 모드"' in source
+    assert "overflow-wrap: anywhere !important" in source
     assert "@media (max-width: 680px)" in source
     assert "기존 회사를 이어가거나 새 회사를 설립하세요." in source
 
 
 def test_title_bgm_control_is_larger_for_the_roomy_menu():
     source = (ROOT / "assets" / "bgm" / "index.html").read_text(encoding="utf-8")
-    assert "max-width: 190px; height: 52px" in source
-    assert "height: 60}, \"*\"" in source
+    assert "max-width: 190px; height: 64px" in source
+    assert "height: 82}, \"*\"" in source
